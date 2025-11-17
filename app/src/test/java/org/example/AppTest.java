@@ -6,9 +6,42 @@ package org.example;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 class AppTest {
     @Test void appHasAGreeting() {
         App classUnderTest = new App();
         assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+    }
+
+    @Test void removeDuplicates_emptyList() {
+        ArrayList<Integer> input = new ArrayList<>();
+        ArrayList<Integer> expected = new ArrayList<>();
+        assertEquals(expected, App.removeDuplicates(input));
+    }
+
+    @Test void removeDuplicates_oneElement() {
+        ArrayList<Integer> input = new ArrayList<>(Arrays.asList(1));
+        ArrayList<Integer> expected = new ArrayList<>(Arrays.asList(1));
+        assertEquals(expected, App.removeDuplicates(input));
+    }
+
+    @Test void removeDuplicates_noDuplicates() {
+        ArrayList<Integer> input = new ArrayList<>(Arrays.asList(1, 2, 3));
+        ArrayList<Integer> expected = new ArrayList<>(Arrays.asList(1, 2, 3));
+        assertEquals(expected, App.removeDuplicates(input));
+    }
+
+    @Test void removeDuplicates_withDuplicatesStrings() {
+        ArrayList<String> input = new ArrayList<>(Arrays.asList("A", "A", "B"));
+        ArrayList<String> expected = new ArrayList<>(Arrays.asList("A", "B"));
+        assertEquals(expected, App.removeDuplicates(input));
+    }
+
+    @Test void removeDuplicates_withDuplicatesInts() {
+        ArrayList<Integer> input = new ArrayList<>(Arrays.asList(1, 1, 3, 3, 5, 5));
+        ArrayList<Integer> expected = new ArrayList<>(Arrays.asList(1, 3, 5));
+        assertEquals(expected, App.removeDuplicates(input));
     }
 }
